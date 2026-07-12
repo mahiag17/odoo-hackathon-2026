@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.maintenanceRouter = void 0;
+const express_1 = require("express");
+const maintenanceController_1 = require("../controllers/maintenanceController");
+const authenticate_1 = require("../middleware/authenticate");
+exports.maintenanceRouter = (0, express_1.Router)();
+exports.maintenanceRouter.use(authenticate_1.authenticate);
+exports.maintenanceRouter.post("/", maintenanceController_1.createMaintenanceController);
+exports.maintenanceRouter.get("/", maintenanceController_1.listMaintenancesController);
+exports.maintenanceRouter.get("/:id", maintenanceController_1.getMaintenanceController);
+exports.maintenanceRouter.put("/:id", maintenanceController_1.updateMaintenanceController);
+exports.maintenanceRouter.delete("/:id", maintenanceController_1.deleteMaintenanceController);

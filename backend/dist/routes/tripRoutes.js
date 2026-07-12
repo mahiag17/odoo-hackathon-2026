@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.tripRouter = void 0;
+const express_1 = require("express");
+const tripController_1 = require("../controllers/tripController");
+const authenticate_1 = require("../middleware/authenticate");
+exports.tripRouter = (0, express_1.Router)();
+exports.tripRouter.use(authenticate_1.authenticate);
+exports.tripRouter.post("/", tripController_1.createTripController);
+exports.tripRouter.get("/", tripController_1.listTripsController);
+exports.tripRouter.get("/:id", tripController_1.getTripController);
+exports.tripRouter.patch("/:id/status", tripController_1.updateTripStatusController);

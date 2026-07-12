@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.settingsRouter = void 0;
+const express_1 = require("express");
+const authorize_1 = require("../middleware/authorize");
+const authenticate_1 = require("../middleware/authenticate");
+const settingsController_1 = require("../controllers/settingsController");
+exports.settingsRouter = (0, express_1.Router)();
+exports.settingsRouter.use(authenticate_1.authenticate);
+exports.settingsRouter.get("/roles", (0, authorize_1.authorize)(["FLEET_MANAGER", "DISPATCHER", "SAFETY_OFFICER", "FINANCIAL_ANALYST"]), settingsController_1.getSettingsRolesController);
+exports.settingsRouter.get("/users", (0, authorize_1.authorize)(["FLEET_MANAGER"]), settingsController_1.listUsersController);
+exports.settingsRouter.put("/users/role", (0, authorize_1.authorize)(["FLEET_MANAGER"]), settingsController_1.updateUserRoleController);

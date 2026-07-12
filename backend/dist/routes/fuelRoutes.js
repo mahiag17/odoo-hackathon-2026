@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.fuelRouter = void 0;
+const express_1 = require("express");
+const fuelController_1 = require("../controllers/fuelController");
+const authenticate_1 = require("../middleware/authenticate");
+exports.fuelRouter = (0, express_1.Router)();
+exports.fuelRouter.use(authenticate_1.authenticate);
+exports.fuelRouter.post("/", fuelController_1.createFuelLogController);
+exports.fuelRouter.get("/", fuelController_1.listFuelLogsController);
+exports.fuelRouter.get("/:id", fuelController_1.getFuelLogController);
+exports.fuelRouter.put("/:id", fuelController_1.updateFuelLogController);
+exports.fuelRouter.delete("/:id", fuelController_1.deleteFuelLogController);

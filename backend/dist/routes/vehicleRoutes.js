@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.vehicleRouter = void 0;
+const express_1 = require("express");
+const vehicleController_1 = require("../controllers/vehicleController");
+const authenticate_1 = require("../middleware/authenticate");
+exports.vehicleRouter = (0, express_1.Router)();
+exports.vehicleRouter.use(authenticate_1.authenticate);
+exports.vehicleRouter.post("/", vehicleController_1.createVehicleController);
+exports.vehicleRouter.get("/", vehicleController_1.listVehicleController);
+exports.vehicleRouter.get("/:id", vehicleController_1.getVehicleController);
+exports.vehicleRouter.put("/:id", vehicleController_1.updateVehicleController);
+exports.vehicleRouter.delete("/:id", vehicleController_1.deleteVehicleController);

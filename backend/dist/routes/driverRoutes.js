@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.driverRouter = void 0;
+const express_1 = require("express");
+const driverController_1 = require("../controllers/driverController");
+const authenticate_1 = require("../middleware/authenticate");
+exports.driverRouter = (0, express_1.Router)();
+exports.driverRouter.use(authenticate_1.authenticate);
+exports.driverRouter.post("/", driverController_1.createDriverController);
+exports.driverRouter.get("/", driverController_1.listDriversController);
+exports.driverRouter.get("/:id", driverController_1.getDriverController);
+exports.driverRouter.put("/:id", driverController_1.updateDriverController);
+exports.driverRouter.delete("/:id", driverController_1.deleteDriverController);
